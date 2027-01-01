@@ -1,10 +1,12 @@
 # The Flying Carbon Rescuer — ISEF 2027 Project Website
 
-A static, single-page website presenting **The Flying Carbon Rescuer**: a mobile atmospheric CO₂ capture and soil-restoration engineering system (ISEF 2027, Aswan, Egypt). It includes an interactive procedural 3D inspector of the ten subsystems, the problem statement, the current product and partnership cards, a five-track product and technology roadmap, how the system works, the business model and market, an illustrative financial plan and pre-seed allocation, the 2025-onwards team story, and an email-based inquiry form.
+A static, single-page website presenting **The Flying Carbon Rescuer**: a closed-loop **biogenic** carbon capture and utilisation (CCU) and precision soil-restoration engineering concept (ISEF 2027, Aswan, Egypt). It captures biogenic CO₂ from farm sources (compost, manure and soil-boundary air at 1,000–5,000 ppm), desorbs it with low power, dissolves it into a carbonic-acid root-zone dose, and returns it to degraded soil hotspots through a Scaled-DJI coarse-downwash spray together with SeedPod legume + Rhizobium hydrogel capsules.
+
+The page follows the 10-section pitch order and includes an interactive procedural 3D inspector of the ten subsystems, the problem statement, how the system works, research and lab evidence (ZIF-8 synthesis, 28 December 2026), product tiers and the five-track roadmap, the business model, market and prior art, the Master Financial Plan v4, the team story and journey, and an email-based inquiry form.
 
 Built with semantic HTML5, modern CSS and vanilla JavaScript only. Three.js r160 is loaded from a CDN via an ES module import map. There is **no framework, no bundler and no build step**.
 
-> **Important — concept visualization.** All renders, schematics and views of the interactive 3D model on this site are concept engineering visualizations of a proposed design. The aircraft has not been flown or flight-certified, and no performance, capture-efficiency, revenue or award claims are made beyond what is documented in the supplied project materials.
+> **Important — prototype stage and concept visualization.** The project is at bench/laboratory validation stage: **no flight prototype has been built yet**. This is closed-loop **biogenic CCU, not atmospheric CDR**. All renders, schematics and views of the interactive 3D model on this site are concept engineering visualizations of a proposed design; the 3D geometry is a concept visualization, while the V4 field architecture is described in the inspector notes (Scaled-DJI twin saddle tanks, coarse downwash nozzles, no Peltier module). The aircraft has not been flown or flight-certified, and no carbon-credit, atmospheric-CDR or 99% removal claims are made.
 
 ---
 
@@ -14,17 +16,22 @@ Built with semantic HTML5, modern CSS and vanilla JavaScript only. Three.js r160
 | --- | --- |
 | `index.html` | The whole page: semantic markup, inline SVG icons, import map, metadata and the header/mobile language controls. English copy stays in the markup as the source text. |
 | `styles.css` | Design tokens, layout, responsive rules, animations, `prefers-reduced-motion` handling, the language switcher, Arabic typography (`IBM Plex Sans Arabic`) and `[dir="rtl"]` layout rules. |
-| `app.js` | Navigation, scroll-spy, reveal animations, the 3D inspector UI, contact-form validation, `mailto:` hand-off and copy fallback, plus the language controller (applies dictionary bindings and re-renders dynamic UI). Imported as an ES module. |
+| `app.js` | Navigation, scroll-spy, reveal animations, the 3D inspector UI, contact-form validation, `mailto:` hand-off and copy fallback, image fallbacks, plus the language controller (applies dictionary bindings and re-renders dynamic UI). Imported as an ES module. |
 | `i18n.js` | English / Egyptian Arabic (`ar-EG`) copy: `AR_TEXT`, `EN_UI`, the ten localized part records (`PARTS_AR`), inquiry-type labels (`INQUIRY_LABELS_AR`) and the declarative `BINDINGS` list that maps page elements to dictionary keys. Imported by `app.js`. |
 | `drone3d.js` | The procedural Three.js drone model (ten part groups), orbit controls, hover/click part picking, camera transitions, teardown. Loaded dynamically by `app.js`. |
 | `assets/logo.png` | Circular project logo mark (used in header, footer and as favicon / Apple touch icon). |
-| `assets/hero-drone.png` | Concept render of the V2 quadcopter payload (hero figure and static viewer fallback image). |
-| `assets/blueprint.png` | Internal subsystem schematic — retained on disk; the Concept Renders Gallery has been removed from the page, so it is no longer referenced by the UI. |
-| `assets/cutaway.png` | Labeled payload cutaway — retained on disk; no longer referenced by the UI. |
-| `assets/youssef.jpg` | Personal portrait of Youssef Nasr Ebrahim (holding red roses), placed beside his bio card in the Our Story team panel. |
+| `assets/hero-drone.png` | Concept render of the V2 integrated payload (hero figure and static viewer fallback image). |
+| `assets/youssef.jpg` | Personal portrait of Youssef Nasr Ebrahim, placed beside his lead bio card in the Our Story team panel. |
+| `assets/joyce.jpg` | Photo of Joyce Magdy presenting The Flying Carbon Rescuer at Misr Public Library, Aswan (2026), placed beside her bio card in the Our Story team panel. |
+| `assets/lab-mof-setup.jpg` | Research & Lab Evidence gallery — bench setup for the ZIF-8 synthesis (28 Dec 2026). |
+| `assets/lab-zif8-precipitate.jpg` | Research & Lab Evidence gallery — ZIF-8 precipitation (28 Dec 2026). |
+| `assets/lab-zif8-powder.jpg` | Research & Lab Evidence gallery — recovered white ZIF-8 powder after centrifugation (28 Dec 2026). |
+| `assets/hkust1-reference.jpg` | Research & Lab Evidence gallery — **reference-only comparator**: blue HKUST-1 powder. Not a product synthesized by the team. |
 | `assets/fair-certificates.jpg` | Journey gallery (2025) — Certificates of Appreciation and medals with Youssef, Joyce and their supervisor at the local science fair. |
 | `assets/fair-presentation.jpg` | Journey gallery (2026) — Youssef and Joyce presenting the research booklet and methodology to a judge at the local fair qualification. |
 | `assets/fair-team.jpg` | Journey gallery (2026) — Joyce, Youssef and their **friends** celebrating with a trophy and medals after winning and passing the local fair this year (friends, not project teammates). |
+| `assets/blueprint.png` | Internal subsystem schematic — retained on disk; no longer referenced by the UI. |
+| `assets/cutaway.png` | Labeled payload cutaway — retained on disk; no longer referenced by the UI. |
 | `assets/colored-logo.png` | Full-colour source logo artwork. Retained for reference; not referenced by the page. |
 
 Keep `index.html`, `styles.css`, `app.js`, `i18n.js`, `drone3d.js` and the `assets/` folder together in the same directory.
@@ -41,6 +48,8 @@ The contact form does not use a backend. On submit it validates the fields and o
 | `[JOYCE_EMAIL]` | `jojo.magog10@gmail.com` | `mailto:` link in the contact card and the `cc` field in `app.js`. |
 
 `app.js` quotes the inquiry type with `encodeURIComponent`, builds the subject from the visitor's name and inquiry type, and sets the body with the visitor's details. Lines beginning with `> ` in the body are intentional — they keep the pre-filled text readable in plain-text mail clients.
+
+Inquiry types (the `<option>` `value`s stay stable in English; Arabic translates only the visible labels): Early-Stage Investment / Pre-Seed, Agricultural Pilot / Monitoring, Soil Sensor Kit / Hardware, R&D Partnership / Lab Validation, **Lab / Synthesis Collaboration**, Manufacturing / Electronics Partner, and General Inquiry.
 
 To change an address, search and replace the two addresses across `index.html` and `app.js`.
 
@@ -69,36 +78,57 @@ Then open <http://localhost:8000/>.
 
 ### English / Arabic language mode
 
-- The header has an accessible **EN / العربية** segmented switch on desktop (≥1100px) and a compact toggle on mobile; the mobile drawer also has a language row. Each control exposes its state (`aria-pressed` on the segmented buttons) and is keyboard operable.
-- Switching updates `<html lang="en" dir="ltr">` or `<html lang="ar" dir="rtl">` (plus `data-lang`), swaps every visible string — including the 3D inspector titles, “What it does” / “Why we used it”, the ten part pills, CTA popover, form labels/placeholders/validation/success text, `mailto:` subject and body, the roadmap cards, business model, financial tables and disclaimer, story narrative/timeline, portrait caption, journey gallery captions/alts/aria-labels, lightbox labels, and the `<noscript>` message — and stores the choice in `localStorage` under **`fcr_lang`**.
+- The header has an accessible **EN / العربية** segmented switch on desktop (≥1200px, where the ten-link desktop nav is shown) and a compact toggle below that; the mobile drawer also has a language row. Each control exposes its state (`aria-pressed` on the segmented buttons) and is keyboard operable.
+- Switching updates `<html lang="en" dir="ltr">` or `<html lang="ar" dir="rtl">` (plus `data-lang`), swaps every visible string — including the 3D inspector titles, “What it does” / “Why we used it”, the ten part pills, the inspector note, viewer chrome, form labels/placeholders/validation/success text, `mailto:` subject and body, the hero badge and metric chips, the research & lab evidence gallery (captions, tags, alt text, with **28 ديسمبر 2026** in Arabic), roadmap cards, business model and prior-art panel, financial tables/disclaimer/metrics, story narrative/timeline, portrait captions, journey gallery captions/alts/aria-labels, lightbox labels, and the `<noscript>` message — and stores the choice in `localStorage` under **`fcr_lang`**.
 - English is the default. Arabic is only shown on load if `fcr_lang` is already `"ar"`. A tiny inline script in `<head>` reads `fcr_lang` before first paint so the page does not flash English (it temporarily adds `lang-loading` to `<html>`, with a timeout fallback).
-- All Arabic copy is written in professional Egyptian Arabic; technical terms stay in Latin (`CO₂`, `MOF`, `HKUST-1 / ZIF-8`, `Peltier`, `ESP32`, `Arduino`, `Wh/g`, `pH 5–6`, `Li-Po`, `BMS`, `Rhizobium`). Numeric ranges and phase labels use Unicode bidi isolates so they read in the intended order inside RTL text.
-- Dynamic state survives a language switch: the currently selected 3D part stays selected and its inspector copy is re-rendered in the new language; the CTA popover still pre-selects the same inquiry type (the `<option>` `value`s stay stable in English while their visible labels are translated); visible form errors and the success panel are re-rendered too.
-- RTL layout is handled with CSS logical properties plus a `[dir="rtl"]` override layer (header, drawer, grids, pills, form fields, tables, financial allocation bars, timeline, timeline line gradient, inspector Prev/Next and mirrored directional icons). The Three.js `<canvas>` is **not** mirrored or CSS-transformed, so pointer and touch coordinates keep matching the rendered model in both directions.
+- All Arabic copy is written in Egyptian Arabic (`ar-EG`); technical terms and patent numbers stay in Latin (`CO₂`, `MOF`, `ZIF-8 / HKUST-1`, `Scaled-DJI`, `ESP32`, `NDIR`, `pH`, `TGA`, `SeedPod`, `Rhizobium`). Numeric ranges and dates use Arabic-Indic-free Western digits with bidi isolation where needed so numbers read in the intended order inside RTL text.
+- Dynamic state survives a language switch: the currently selected 3D part stays selected and its inspector copy is re-rendered in the new language; visible form errors and the success panel are re-rendered too; the `<option>` `value`s stay stable in English while their visible labels are translated.
+- RTL layout is handled with CSS logical properties plus a `[dir="rtl"]` override layer (header, drawer, grids, pills, form fields, tables, timeline, inspector Prev/Next and mirrored directional icons). The Three.js `<canvas>` is **not** mirrored or CSS-transformed, so pointer and touch coordinates keep matching the rendered model in both directions.
 
-### Roadmap, business, financials and story sections
+### Page structure (10-section pitch order)
 
-- **Concept Renders Gallery removed.** The old gallery markup, CSS and translation keys were deleted; `assets/blueprint.png` and `assets/cutaway.png` remain on disk but are no longer referenced. `assets/logo.png`, `assets/hero-drone.png` and `assets/youssef.jpg` are still used (header/footer/favicon, hero/fallback and Youssef's portrait beside his bio respectively), along with the three journey gallery photos (`fair-certificates.jpg`, `fair-presentation.jpg`, `fair-team.jpg`).
-- **Product & Technology Roadmap (`#roadmap`).** Five track cards — FCR AgriScan, FCR SoilSense, FCR Intelligence, FCR Carbon and FCR Materials — each with its stage note, followed by the Technology Architecture note. The interactive 3D inspector and the V1 / V2 / Pilot cards remain in `#product`.
-- **Business Model & Market (`#business`).** Practical-products-first strategy, six revenue streams, seven target customer groups, geographic ambition and the manufacturing strategy.
-- **Financial Plan & Pre-Seed Funding (`#financials`).** The mandatory illustrative-planning disclaimer appears at the top, followed by the pricing table, prototype component note, 3-year forecast table and the eight-part EGP 6,000,000 pre-seed allocation with progress bars. Tables sit inside responsive horizontal scroll containers with `role="region"`, `tabindex="0"` and a translated `aria-label`, so keyboard users can focus and arrow-scroll them; the pricing table wraps to fit narrow phones, while the four-column forecast table scrolls sideways inside its container. The page itself never overflows at 390px.
-- **Why FCR & Partnership Opportunities (`#why-fcr`).** Four differentiators and six partnership targets.
-- **Our Story (`#story`).** Three-paragraph 2025-onwards narrative; the core project team is **Youssef Nasr Ebrahim & Joyce Magdy** only. `assets/youssef.jpg` sits beside Youssef's lead bio card as his personal portrait (caption/alt: “Youssef Nasr Ebrahim — Co-founder & Lead Researcher”; no fair caption). Both bios describe the students as **2nd Baccalaureate** students. Below the narrative is a three-photo **Journey gallery** (3 columns from 760px, 1 column on mobile): `fair-certificates.jpg` labeled **2025** (Certificates of Appreciation and medals with Youssef, Joyce and their supervisor), `fair-presentation.jpg` labeled **2026** (presenting the research booklet and methodology to a fair judge), and `fair-team.jpg` labeled **2026** (celebrating with **friends** after winning and passing the local fair — not project teammates). Every photo has a descriptive `alt`, a translated caption and opens in a keyboard-accessible lightbox. The four-milestone timeline separates 2025 (project start; local fair Certificates of Appreciation and medals), 2025–2026 (school lab experiments; Aswan University academic engagement), 2026 (local fair judge presentation, passing/winning the local fair, celebration with friends; engineering feasibility and V1 preparation) and 2027 (V1 ground validation, independent testing, ISEF 2027 Los Angeles).
-- **Contact (`#contact`).** Updated partner-oriented intro and six inquiry types: Early-Stage Investment / Pre-Seed, Agricultural Pilot / Monitoring, Soil Sensor Kit / Hardware, R&D Partnership / Lab Validation, Manufacturing / Electronics Partner, and General Inquiry. The CTA still scrolls to Contact and pre-selects **Soil Sensor Kit / Hardware** for “Request V1 Validation Kit” and **Agricultural Pilot / Monitoring** for “Discuss a Pilot”; `<option>` values stay stable in English while Arabic translates only the visible labels.
-- **Navigation.** Desktop, mobile and footer navigation now cover What It Is · Problem · Product · Roadmap · Financials · Story · Contact; the “Partner / Invest” CTA still points to `#contact`.
+| # | Section | Anchor | Highlights |
+| --- | --- | --- | --- |
+| 1 | Hero & What It Is | `#what-it-is` | Closed-loop biogenic CCU statement, “Prototype stage: bench/lab validation. No flight prototype built yet. CCU, not CDR.” honesty badge, four metric chips (1,000–5,000 ppm biogenic intake · 0.75 kg MOF, 20 g CO₂/cycle base · 100 g/cycle stretch target pending lab proof · Scaled-DJI spray, ≤1 m interlock), and the “What It Is” card (0.75 kg MOF cartridge, low-power desorption, twin 1.5 L saddle tanks with coarse downwash spray, SeedPod capsules, 1,000–5,000 ppm intake). |
+| 2 | Problem | `#problem` | Dual challenge: atmospheric CO₂ (~420 ppm ambient) vs. 1,000–5,000+ ppm farm biogenic sources, soil degradation and the gap; side callout “Starting small with controlled measurements is how real environmental engineering scales.” |
+| 3 | 3D System Inspector | `#product` | Ten-subsystem interactive Three.js concept model, inspector panel with v4 copy, engineering note and the static note “3D geometry is concept visualization. V4 field architecture uses Scaled-DJI twin saddle tanks, coarse downwash nozzles, and no Peltier module.” |
+| 4 | How It Works | `#how-it-works` | Six stages: biogenic capture → low-power/photothermal desorption → carbonic acid in 3 L water at 3 bar (12.6 g delivered/cycle base) → Scaled-DJI downwash micro-dose (coarse 200–300 µm droplets, ≤1 m altimeter interlock) → SeedPod legume + Rhizobium hydrogel capsules → verification via soil probe/camera and pH/EC/moisture/telemetry. Includes the honesty note that carbonic acid is a local root-zone conditioner, not nitrogen fertilizer. |
+| 5 | Research & Lab Evidence | `#lab-evidence` | ZIF-8 synthesis, 28 December 2026, under Aswan University chemistry supervision, room-temperature methanol route, zinc nitrate hexahydrate + 2-methylimidazole (1:8 molar ratio). Four-photo gallery: bench setup, ZIF-8 precipitation, recovered ZIF-8 powder, and the **HKUST-1 comparator (reference only)**. **ZIF-8 is white; HKUST-1 is blue** (shown only as a comparator, not synthesized by the team). Preliminary school-lab soil/legume observations box is explicitly preliminary and not proof of drone performance. |
+| 6 | Product Tiers & Roadmap | `#roadmap` | V1 Bench Validation, V2 Integrated Mobile Payload and Co-op / Research Pilot cards; cost strip “Master Base BOM: EGP 119,500 at 1 unit; EGP 143,400 landed (+20%); EGP 96,800 at 50 units; EGP 78,000 at 500 units.”; five-track roadmap (FCR AgriScan, FCR SoilSense, FCR Intelligence, FCR Carbon, FCR Materials); CTA “Request Pilot / Validation Discussion” → `#contact`. |
+| 7 | Business Model, Market & Prior Art | `#business` | Six revenue streams (drone sale/lease; soil-restoration service at EGP 650/feddan commercial, EGP 600 pilot; SeedPod/cartridge refills; data subscriptions; R&D/university contracts; sponsorship/reclamation), seven customer groups, Egypt → GCC → North Africa, manufacturing, and the Prior Art panel (`US20220305431A1`, `US20220049817A1`, `US12790042B2`, `WO2021035331A1`, `US3005288`) with the integrated closed-loop novelty statement. |
+| 8 | Financial Plan v4 | `#financials` | Master Financial Plan v4 only: disclaimer, eight key metric cards, Pricing Tiers, 3-Year P&L (2027–2029), Funding Gates and the “Not claimed” list. |
+| 9 | Our Story, Team & Journey | `#story` | Youssef’s lead bio with `youssef.jpg` beside it; Joyce’s bio with `joyce.jpg` beside it (alt/caption: “Joyce Magdy presenting The Flying Carbon Rescuer at Misr Public Library, Aswan (2026).”); three-photo Journey gallery (2025, 2026, 2026); five-milestone timeline including “28 December 2026 — ZIF-8 synthesized at Aswan University (white powder recovered; characterization pending).” and 2027 Gate 0/1 bench validation, 3×3 bypass control, ISEF 2027 Los Angeles. |
+| 10 | Contact | `#contact` | Both emails, Aswan location, validated form with `mailto:` hand-off and the new **Lab / Synthesis Collaboration** inquiry type. |
+
+- **Navigation.** Desktop, mobile and footer navigation carry the same ten links in pitch order: What It Is · Problem · 3D System · How It Works · Lab Evidence · Roadmap · Business · Financials · Story · Contact. The header “Partner / Invest” CTA points to `#contact`. Scroll-spy highlights the current section.
+- **Research & Lab Evidence gallery.** Each of the four lab cards has a tag, a title with the date (Bench setup — 28 Dec 2026; ZIF-8 precipitation — 28 Dec 2026; Recovered ZIF-8 powder — 28 Dec 2026; Comparator: HKUST-1 (reference)) and a caption. The fourth card is styled as a reference comparator and tagged **Reference only · HKUST-1 (blue)**. A white/blue swatch key reinforces that ZIF-8 is the team’s white product while HKUST-1 is the blue reference comparator.
 - **Journey photo lightbox.** Clicking or pressing `Enter` / `Space` on a gallery photo opens it in the native `<dialog id="photo-lightbox">` viewer. Clicking the backdrop or close button or pressing `Escape` closes it and returns focus to the photo button; the on-screen Previous / Next buttons and the `←` / `→` keys (direction-aware in RTL) cycle through the three photos. The caption is a polite live region, page scrolling locks while the viewer is open, missing images show a translated “Photo unavailable” fallback, and transitions respect `prefers-reduced-motion`.
+- **Image fallbacks.** Lab cards and team portraits are marked with `data-fallback-figure`; if a photo fails to load, `app.js` toggles `.is-missing` and the CSS hides the broken image and shows a calm “Photo unavailable” message instead.
 
-> **Financial disclaimer.** All financial figures are preliminary internal business-planning estimates — not confirmed supplier quotations, sales, contracts, or audited financial results. Prices and forecasts are hypotheses and depend on specifications, manufacturing costs, customer research, pilot results, and commercial execution. FCR Carbon is research and engineering development only: no commercial carbon-removal performance claim should be made until independently measured and validated.
+### Financial Plan v4 in brief
 
-**Checking both languages locally:**
+- **Prototype economics.** 0.75 kg MOF cartridge, 1,000–5,000 ppm biogenic intake, **20 g CO₂/cycle base (range 8–37 g)**, **12.6 g CO₂ delivered/cycle** in 3 L of water at 3 bar; **100 g/cycle is a stretch target pending lab TGA** (not achieved).
+- **Master Base BOM.** EGP 119,500 at 1 unit; EGP 143,400 landed (+20%); EGP 96,800 at 50 units; EGP 78,000 at 500 units.
+- **Service unit economics.** EGP 650/feddan commercial service (EGP 475 full cost, EGP 175 margin; EGP 600 pilot); EGP 19,000 farmer saving per 4-feddan cycle at 25% hotspot treatment; 8.9 months co-op payback at 80 feddans/month at the EGP 125,000 price.
+- **Pricing tiers.** Pilot EGP 145,000 · Co-op EGP 125,000 · Volume EGP 100,000 · Lease EGP 6,000/month × 24.
+- **3-Year P&L (EGP).** Revenue 347,000 / 3,101,000 / 10,445,000; COGS 205,300 / 1,577,400 / 5,376,000; Gross profit 141,700 / 1,523,600 / 5,069,000; OpEx 125,000 / 950,000 / 2,600,000; EBITDA 16,700 (4.8%) / 573,600 (18.5%) / 2,469,000 (23.6%) for 2027 / 2028 / 2029.
+- **2029 note.** 2029 uses the 50-unit BOM (EGP 96,800), not 500-unit; after +20% landed, 2029 EBITDA is ≈ EGP 1.99M (19.0%).
+- **Funding gates.** Gate 0 — EGP 700 (bench + dry cartridge); Gate 1 — EGP 90,000 (NDIR logger, 3-bar test, MOF trials, ISEF travel); Gate 2 Pre-seed — EGP 1,500,000 (2 field drones, lab, SaaS MVP, 3 pilots, 18-month runway); Gate 3 Seed — EGP 6,000,000 (manufacturing batch, sales, scale).
+
+> **Financial disclaimer (as shown on the page).** No flight prototype built yet. Figures are planning models, not invoices, measured results, contracts, or CDR claims. Closed-loop CCU, not atmospheric CDR.
+
+**Not claimed (as shown on the page):** no atmospheric CDR (this is closed-loop biogenic CCU); no carbon credits; no 99% removal; no carbonic acid as nitrogen fertilizer; no 100 g/cycle as achieved; no 500u BOM on 25 drones.
+
+### Checking both languages locally
 
 1. Open the site in English: `lang="en"`, `dir="ltr"`, the desktop switch shows **EN** active. In DevTools → Application → Local Storage, no `fcr_lang` entry exists until you switch.
 2. Click **العربية** (or the mobile toggle): the page switches to `lang="ar"`, `dir="rtl"`, the URL does not change, all sections and the 3D inspector read in Arabic, and `fcr_lang` becomes `"ar"`.
 3. Reload: Arabic persists with no English flash. Select a part, then switch to English and back — the same part stays selected and its text changes language.
 4. Switch back to **EN**: the page returns to English and `fcr_lang` becomes `"en"`. To reset a visitor's saved preference, run `localStorage.removeItem('fcr_lang')` in the console and reload.
-5. Test at 1440px and at 390px wide: no horizontal scrollbar in either direction; at 390px the header fits the brand, language toggle and menu button, and the drawer opens with its own language row in both languages.
+5. Test at 1440px and at 390px wide in both languages: no horizontal scrollbar in either direction; at 390px the header fits the brand, language toggle and menu button, and the drawer opens with its own language row. Tables (P&L and funding gates) scroll sideways inside their own focusable containers, never the page.
+6. Watch the console: there should be **no `[i18n]` warnings** in either language. `app.js` logs `[i18n] …` if a binding selector is missing or a key is undefined rather than silently showing an empty string.
 
-To add or change copy, edit the dictionary and add/adjust the matching `BINDINGS` entry in `i18n.js`; `app.js` logs a console warning (`[i18n] …`) if a binding selector is missing or a key is undefined rather than silently showing an empty string.
+To add or change copy, edit the dictionary and add/adjust the matching `BINDINGS` entry in `i18n.js`.
 
 ### Import map (in `index.html`)
 
@@ -123,7 +153,7 @@ No build step is required and no command line is needed.
 
 1. Sign in to GitHub and open the repository that will host the site (or create a new one).
 2. Choose **Add file → Upload files**.
-3. Drag in `index.html`, `styles.css`, `app.js`, `i18n.js`, `drone3d.js` and the `assets` folder. The page currently references `logo.png`, `hero-drone.png`, `youssef.jpg`, `fair-certificates.jpg`, `fair-presentation.jpg` and `fair-team.jpg`; keeping the other images in `assets/` (for example `blueprint.png`, `cutaway.png`) is harmless, and `colored-logo.png` is optional. Alternatively use **Add file → Create new file** and paste each text file.
+3. Drag in `index.html`, `styles.css`, `app.js`, `i18n.js`, `drone3d.js` and the `assets` folder. The page currently references `logo.png`, `hero-drone.png`, `youssef.jpg`, `joyce.jpg`, `lab-mof-setup.jpg`, `lab-zif8-precipitate.jpg`, `lab-zif8-powder.jpg`, `hkust1-reference.jpg`, `fair-certificates.jpg`, `fair-presentation.jpg` and `fair-team.jpg`; keeping the other images in `assets/` (`blueprint.png`, `cutaway.png`, `colored-logo.png`) is harmless. Alternatively use **Add file → Create new file** and paste each text file.
 4. Commit the changes to the branch you will publish from (for example `main`).
 5. Open **Settings → Pages**.
 6. Under **Build and deployment → Source**, choose **Deploy from a branch**.
@@ -142,18 +172,22 @@ Notes:
 
 The viewer is a **concept model built procedurally in code** — no downloaded 3D model files are used. The payload is assembled from ten groups, each tagged with a `partId`, matching the ten pills under the canvas:
 
-| # | Part ID | Label |
+| # | Part ID | v4 inspector title |
 | --- | --- | --- |
-| 01 | `frame` | Frame & Propulsion |
-| 02 | `mof` | MOF CO₂ Capture Bed |
-| 03 | `fan` | Intake Fan & Filter |
-| 04 | `coil` | Thermal Desorption Coil |
-| 05 | `water` | Peltier Condenser & Water Reservoir |
+| 01 | `frame` | 750 mm Carbon-Fiber / PLA Quad · 5–8 kg Payload Class |
+| 02 | `mof` | 0.75 kg MOF Cartridge (ZIF-8 / HKUST-1 fallback) |
+| 03 | `fan` | Propeller-Wash Venturi Intake |
+| 04 | `coil` | Low-Power Photothermal / Resistive Desorption Sleeve |
+| 05 | `water` | Twin 1.5 L Saddle Tanks & Coarse Downwash Nozzles |
 | 06 | `reactor` | Carbonic-Acid Micro-Reactor |
-| 07 | `agriculture` | Seed Dispenser & Sprayer |
-| 08 | `control` | Control Board & Sensors |
-| 09 | `solar` | Mini Solar Panels |
+| 07 | `agriculture` | SeedPod Dispenser (Legume + Rhizobium Hydrogel) |
+| 08 | `control` | Sealed ESP32 / PCB Bay & Sensors |
+| 09 | `solar` | 2 × 30 W Flush Top Solar Panels |
 | 10 | `soil` | Soil Probe & Camera Pod |
+
+V4 copy notes: the frame is a 750 mm carbon-fiber/PLA quad in the 5–8 kg payload class with 6S LiPo + BMS; the 0.75 kg MOF cartridge is sized for 1,000–5,000 ppm biogenic intake (20 g/cycle base, 100 g/cycle stretch pending TGA; ZIF-8 synthesized 28 Dec 2026, HKUST-1 fallback); V4 uses a propeller-wash venturi intake (no heavy high-static fan) and a low-power photothermal/resistive desorption sleeve (no heavy copper coil); twin 1.5 L saddle tanks at 3 bar feed two coarse centrifugal nozzles (VMD 200–300 µm) gated by a belly ultrasonic/LiDAR ≤1 m interlock; the carbonic-acid micro-reactor is 3 L at 3 bar delivering 12.6 g/cycle on the base model with a pH sensor; the SeedPod dispenser drops 200 legume/Rhizobium hydrogel capsules per feddan; the sealed ESP32/PCB bay carries an NDIR CO₂ sensor (0–10,000 ppm), DHT22, pH/EC/moisture sensing and a camera; the 2 × 30 W flush top panels are battery/heater assist only and never lift; the soil probe and camera pod provide hotspot mapping and before/after proof.
+
+The inspector panel also carries the static note: “3D geometry is concept visualization. V4 field architecture uses Scaled-DJI twin saddle tanks, coarse downwash nozzles, and no Peltier module.”
 
 How it behaves:
 
@@ -168,9 +202,9 @@ How it behaves:
 
 ## 6. Accessibility and motion
 
-- Semantic landmarks, a skip link, labelled form fields with inline errors linked by `aria-describedby`, live status regions, visible focus styles and a keyboard-operable menu, CTA popover, language switcher and inspector.
+- Semantic landmarks, a skip link, labelled form fields with inline errors linked by `aria-describedby`, live status regions, visible focus styles and a keyboard-operable menu, language switcher, inspector and lightbox.
 - Switching language updates the document language/direction for screen readers and keeps focus on the language control that was used. The language buttons are marked with their own `lang` attribute so English and Arabic labels are pronounced correctly, and the selected inspector part, auto-rotate label, viewer status line and any visible form errors/status are re-rendered in the active language.
-- The mobile menu, the “Partner / Invest” popover and the journey photo lightbox manage focus, lock/close appropriately and respond to `Escape` / outside click; the lightbox uses the native `<dialog>` modal (focus trap and inert background) and returns focus to the photo that opened it. Gallery and lightbox images use `loading="lazy"` and show a visible fallback message if an image file is missing.
+- The mobile menu and the journey photo lightbox manage focus, lock/close appropriately and respond to `Escape` / outside click; the lightbox uses the native `<dialog>` modal (focus trap and inert background) and returns focus to the photo that opened it. Gallery and lightbox images use `loading="lazy"` and show a visible fallback message if an image file is missing.
 - `prefers-reduced-motion: reduce` disables smooth scrolling, reveal transitions, camera tweens, auto-rotation and continuous animation; the CSS media query also neutralises transitions and reveals any content waiting to animate in.
 - If JavaScript fails to load, all page content and the fallback image remain visible and readable.
 
@@ -179,13 +213,14 @@ How it behaves:
 ## 7. Project facts and disclaimer
 
 - Event: **ISEF 2027**, Los Angeles · Team base: Aswan, Egypt.
-- Current stage: **V1 ground validation**.
-- Subsystems: ZIF-8/HKUST-1 MOF capture bed, thermal desorption coil, Peltier condensation into carbonic acid, micro-reactor, seed dispenser and sprayer, soil/camera probe, CO₂/pH/temperature sensing, ESP32/Arduino logging and small solar panels for auxiliary energy testing.
-- All figures shown (e.g. prototype cost estimate range, illustrative pricing, 3-year forecast, pre-seed allocation percentages and ambient CO₂ context) come from the project's own supplied planning materials and are presented as estimates or context, not measured performance or confirmed financial results.
-- **Concept Renders Gallery removed** from the page, CSS and i18n dictionary; the image files remain on disk but are not linked.
-- **FCR Carbon honesty statement:** the carbon-capture track is research and engineering development; no commercial carbon-removal performance claim should be made until independently measured and validated.
-- **Technology Architecture honesty statement:** the listed subsystems and materials are design considerations, not proof of a completed integrated system.
+- Current stage: **bench/lab validation — no flight prototype built yet**. Pathway: closed-loop biogenic CCU, not atmospheric CDR.
+- **Lab evidence (28 December 2026).** Under Aswan University chemistry supervision, the team synthesized ZIF-8 via a room-temperature methanol route using zinc nitrate hexahydrate and 2-methylimidazole (1:8 molar ratio) and recovered a white powder. ZIF-8 is white; HKUST-1 is blue and appears only as a reference comparator (the HKUST-1 photo is not a product made by the team). Activation and TGA/BET characterization are pending; the 100 g/cycle figure is a stretch target, not an achieved result.
+- **Preliminary school-lab soil/legume observations** (pH change, Ca/Mg availability, Rhizobium activity, stem/leaf indicators) are explicitly preliminary and are not proof of drone performance.
+- **V4 field architecture.** Scaled-DJI twin 1.5 L saddle tanks at 3 bar with two coarse centrifugal nozzles (VMD 200–300 µm), belly ultrasonic/LiDAR ≤1 m interlock, low-power photothermal/resistive desorption, propeller-wash venturi intake, SeedPod legume + Rhizobium hydrogel dispenser, sealed ESP32/PCB sensing bay with NDIR CO₂ (0–10,000 ppm), 2 × 30 W flush top panels for battery/heater assist only, and a soil probe/camera pod. The bulky Peltier module and heavy copper coil are removed in V4.
+- **Roadmap.** V1 Bench Validation → V2 Integrated Mobile Payload → Co-op / Research Pilot, alongside five tracks: FCR AgriScan, FCR SoilSense, FCR Intelligence, FCR Carbon (closed-loop biogenic CCU; ZIF-8 synthesized 28 Dec 2026) and FCR Materials (ZIF-8 / NbOFFIVE-1-Ni / HKUST-1 comparator).
+- **Prior art.** The business section cites `US20220305431A1`, `US20220049817A1`, `US12790042B2`, `WO2021035331A1` and `US3005288`, and frames the novelty as integrated closed-loop biogenic capture + low-power regeneration + Scaled-DJI coarse downwash micro-dose + SeedPod + bypass-controlled validation.
+- **Financials.** All financial figures come from Master Financial Plan v4 and are planning models — not invoices, measured results, contracts, or CDR claims.
 
-**Concept-visualization disclaimer:** Imagery and the 3D viewer illustrate an engineering concept. The system is not flight-tested, certified or commercially available. Building, flying and testing an aircraft of this kind requires appropriate supervision, permits and safety review. Performance claims are subject to laboratory validation.
+**Concept-visualization disclaimer:** Imagery and the 3D viewer illustrate an engineering concept. No flight prototype has been built or tested; the system is not flight-certified or commercially available. Building, flying and testing an aircraft of this kind requires appropriate supervision, permits and safety review. Performance claims are subject to laboratory validation.
 
-**Financial disclaimer:** All financial figures are preliminary internal business-planning estimates — not confirmed supplier quotations, sales, contracts, or audited financial results. The EGP 6,000,000 pre-seed target is a planning proposal and should be revised after supplier quotations, prototype specifications, and customer validation.
+**Financial disclaimer:** No flight prototype built yet. Figures are planning models, not invoices, measured results, contracts, or CDR claims. Closed-loop CCU, not atmospheric CDR.

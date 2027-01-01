@@ -11,100 +11,100 @@ const PARTS = [
     order: 1,
     accent: "green",
     badge: "01 · Frame & Propulsion",
-    title: "Carbon Fiber / PLA Frame & Propulsion",
-    what: "Quadcopter X-frame with brushless motors, propellers, Li-Po battery, and BMS.",
-    why: "Carbon fiber / PLA gives high strength-to-weight for stable flight without high energy draw. Lightweight Li-Po + BMS powers all payload systems safely.",
-    note: "Platform stage: V2 flight integration after V1 ground validation",
+    title: "750 mm Carbon-Fiber / PLA Quad · 5–8 kg Payload Class",
+    what: "750 mm carbon-fiber/PLA quadcopter frame with brushless motors, propellers, a 6S LiPo battery and BMS, sized for a 5–8 kg payload class.",
+    why: "Carbon fiber / PLA gives high strength-to-weight for stable, low-vibration flight, and the 6S LiPo + BMS powers the payload safely. The airframe is sized around V4 payload mass.",
+    note: "750 mm quad · 5–8 kg payload class · 6S LiPo + BMS",
   },
   {
     id: "mof",
     order: 2,
     accent: "sky",
-    badge: "02 · Capture Core",
-    title: "MOF CO₂ Capture Bed (HKUST-1 / ZIF-8)",
-    what: "Porous solid sorbent bed inside the central intake chamber.",
-    why: "MOFs are ultra-porous modern sorbents that capture CO₂ efficiently in a compact payload volume.",
-    note: "Candidate sorbents: HKUST-1 / ZIF-8",
+    badge: "02 · Biogenic Capture Core",
+    title: "0.75 kg MOF Cartridge (ZIF-8 / HKUST-1 fallback)",
+    what: "0.75 kg MOF cartridge in the capture chamber, sized for 1,000–5,000 ppm biogenic CO₂ intake at compost, manure and soil-boundary air.",
+    why: "Porous MOFs concentrate CO₂ in a compact payload. Base plan: 20 g CO₂/cycle (range 8–37 g); 100 g/cycle is a stretch target pending lab TGA. ZIF-8 (synthesized 28 Dec 2026) is the primary candidate; HKUST-1 is the blue comparator and fallback.",
+    note: "20 g/cycle base · 100 g/cycle stretch target pending TGA · ZIF-8 (synthesized 28 Dec 2026) / HKUST-1 fallback",
   },
   {
     id: "fan",
     order: 3,
     accent: "sky",
     badge: "03 · Airflow",
-    title: "Air Intake Fan & Filter",
-    what: "Forced-air intake drawing ambient air through the MOF bed.",
-    why: "Actively pushes air through the sorbent to accelerate adsorption and allows controlled airflow measurement for mass-balance calculations.",
-    note: "Measured variable: airflow for mass-balance calculations",
+    title: "Propeller-Wash Venturi Intake",
+    what: "Venturi intake that uses rotor propeller wash to draw biogenic air through the 0.75 kg MOF cartridge.",
+    why: "V4 drops the heavy high-static fan; rotor downwash moves air through a venturi with less mass and less power draw.",
+    note: "V4: propeller-wash venturi intake — no heavy high-static fan",
   },
   {
     id: "coil",
     order: 4,
     accent: "sky",
     badge: "04 · Thermal Desorption",
-    title: "Thermal Desorption Heating Coil (NiCr)",
-    what: "Mini electric nickel-chrome heating coil with temperature sensor around the capture chamber.",
-    why: "Heats rapidly at low mass to release captured CO₂ controllably; temperature sensing prevents overheating and enables Wh/g energy measurement.",
-    note: "Logged metric: energy per gram captured (Wh/g)",
+    title: "Low-Power Photothermal / Resistive Desorption Sleeve",
+    what: "Low-power photothermal/resistive heating sleeve wrapped around the 0.75 kg MOF cartridge.",
+    why: "Releases captured CO₂ with far less mass and power than a heavy copper coil; temperature sensing supports Wh/g energy measurement and helps prevent overheating.",
+    note: "V4: low-power photothermal/resistive sleeve — no heavy copper coil",
   },
   {
     id: "water",
     order: 5,
     accent: "sky",
-    badge: "05 · Condensation",
-    title: "Peltier Condenser & Water Reservoir",
-    what: "Solid-state Peltier cooler with heat sink/fan and clean-water reservoir.",
-    why: "Condenses moisture and supplies water to dissolve released CO₂ into a weak carbonic-acid solution (target pH 5–6). Tested separately due to power demand.",
-    note: "Target solution pH 5–6 · tested as a separate subsystem",
+    badge: "05 · Tanks & Nozzles",
+    title: "Twin 1.5 L Saddle Tanks & Coarse Downwash Nozzles",
+    what: "Two 1.5 L saddle tanks (3 bar vessel) feeding two coarse centrifugal nozzles with VMD 200–300 µm, gated by a belly ultrasonic/LiDAR ≤1 m interlock.",
+    why: "Scaled-DJI spraying architecture puts coarse droplets into rotor downwash for local soil delivery, while the altitude interlock keeps dosing close to the ground. The bulky Peltier condenser is removed in V4.",
+    note: "Twin 1.5 L @ 3 bar · 2 coarse nozzles, VMD 200–300 µm · ≤1 m interlock",
   },
   {
     id: "reactor",
     order: 6,
     accent: "sky",
     badge: "06 · Reaction & Storage",
-    title: "Micro-Reactor & Carbonic Acid Tank",
-    what: "Gas-liquid mixing chamber with pH sensor and storage tank.",
-    why: "Transfers desorbed CO₂ into water safely and monitors solution pH before agricultural application.",
-    note: "Monitored variable: solution pH before application",
+    title: "Carbonic-Acid Micro-Reactor",
+    what: "3 L carbonic-acid micro-reactor operating at 3 bar with a pH sensor.",
+    why: "Dissolves desorbed CO₂ into a measured carbonic-acid dose—12.6 g CO₂ delivered/cycle on the base model—and logs solution pH before agricultural application.",
+    note: "3 L @ 3 bar · 12.6 g delivered/cycle base · pH sensor",
   },
   {
     id: "agriculture",
     order: 7,
     accent: "green",
     badge: "07 · Precision Dosing",
-    title: "Micro-Pump, Spray Nozzle & Seed Dispenser",
-    what: "Precision peristaltic pump, spray nozzle, and legume seed capsule dispenser (beans/lentils).",
-    why: "Delivers measured solution volumes and pairs soil conditioning with legumes and Rhizobium nitrogen-fixing bacteria.",
-    note: "Seed types: beans / lentils · paired with Rhizobium",
+    title: "SeedPod Dispenser (Legume + Rhizobium Hydrogel)",
+    what: "SeedPod dispenser that drops legume + Rhizobium hydrogel capsules into the mapped soil hotspot—200 capsules per feddan.",
+    why: "Pairs carbonic-acid soil conditioning with legumes and Rhizobium nitrogen-fixing bacteria in one pass, targeting micro-local root zones instead of broadcasting.",
+    note: "200 legume/Rhizobium hydrogel capsules per feddan",
   },
   {
     id: "control",
     order: 8,
     accent: "green",
     badge: "08 · Avionics & Sensing",
-    title: "ESP32 / Arduino Control Board & Sensors",
-    what: "Central controller with CO₂, DHT22, pH, airflow, soil sensors, and camera/LiDAR.",
-    why: "Acts as the avionics brain—automating capture/desorption cycles, logging CO₂ ppm and energy consumption, and guiding precision treatment.",
-    note: "Logged: CO₂ ppm, temperature, airflow, energy (Wh/g)",
+    title: "Sealed ESP32 / PCB Bay & Sensors",
+    what: "Sealed ESP32/PCB sensing bay with an NDIR CO₂ sensor (0–10,000 ppm), DHT22, pH/EC/moisture sensing and a camera.",
+    why: "Acts as the avionics brain—automating capture/desorption cycles, logging CO₂ ppm, energy and soil indicators, and guiding precision treatment during controlled validation.",
+    note: "NDIR 0–10,000 ppm · DHT22 · pH/EC/moisture · camera",
   },
   {
     id: "solar",
     order: 9,
     accent: "green",
     badge: "09 · Auxiliary Energy",
-    title: "Mini Solar Panels & Auxiliary Energy",
-    what: "Top-mounted small photovoltaic panels.",
-    why: "Investigates auxiliary renewable energy contribution; measured against mass and payload power demand rather than assumed to power lift.",
-    note: "Purpose: auxiliary energy-balance testing",
+    title: "2 × 30 W Flush Top Solar Panels",
+    what: "Two 30 W flush-mounted photovoltaic panels on top of the airframe.",
+    why: "Battery/heater assist only—never lift. Energy is measured against payload mass and power demand rather than assumed to power flight.",
+    note: "2 × 30 W flush top panels · battery/heater assist only, never lift",
   },
   {
     id: "soil",
     order: 10,
     accent: "green",
     badge: "10 · Field Sensing",
-    title: "Soil Sensor & Camera Pod",
-    what: "Bottom-mounted soil probe and optical camera pod.",
-    why: "Measures soil response (pH, moisture, fertility indicators) and supports targeted application during field validation.",
-    note: "Field indicators: pH, moisture, fertility",
+    title: "Soil Probe & Camera Pod",
+    what: "Bottom-mounted soil probe and camera pod for hotspot mapping and before/after proof.",
+    why: "Records pH, EC and moisture plus visual before/after evidence so each cycle can be validated against bypass controls.",
+    note: "Hotspot mapping · before/after proof (pH, EC, moisture)",
   },
 ];
 
@@ -116,6 +116,7 @@ const INQUIRY_VALUES = new Set([
   "Agricultural Pilot / Monitoring",
   "Soil Sensor Kit / Hardware",
   "R&D Partnership / Lab Validation",
+  "Lab / Synthesis Collaboration",
   "Manufacturing / Electronics Partner",
   "General Inquiry",
 ]);
@@ -339,7 +340,7 @@ function initHeader() {
   const header = $("#site-header");
   const navToggle = $("#nav-toggle");
   const mobileMenu = $("#mobile-menu");
-  const desktopQuery = window.matchMedia("(min-width: 1100px)");
+  const desktopQuery = window.matchMedia("(min-width: 1200px)");
   let ticking = false;
 
   const updateHeader = () => {
@@ -1149,6 +1150,24 @@ function initLightbox() {
 }
 
 /* ==========================================================================
+   Lab / team figure fallbacks (img error → calm "Photo unavailable" state)
+   ========================================================================== */
+
+function initImageFallbacks() {
+  $$("[data-fallback-figure]").forEach((figure) => {
+    const img = figure.querySelector("img");
+    if (!img) return;
+    const markMissing = () => figure.classList.add("is-missing");
+    const markLoaded = () => figure.classList.remove("is-missing");
+    if (img.complete && img.naturalWidth === 0) markMissing();
+    img.addEventListener("error", markMissing);
+    img.addEventListener("load", () => {
+      if (img.naturalWidth > 0) markLoaded();
+    });
+  });
+}
+
+/* ==========================================================================
    Boot
    ========================================================================== */
 
@@ -1157,6 +1176,7 @@ initReveal();
 initInspector();
 initLanguageControls();
 initLightbox();
+initImageFallbacks();
 
 // Apply the initial language (English unless Arabic was stored) without
 // re-persisting or announcing. Static bindings are restored/applied here and
